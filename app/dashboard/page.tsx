@@ -79,7 +79,7 @@ export default async function DashboardPage({
     );
 
     return (
-        <div className="flex min-h-full flex-col gap-8 p-6">
+        <div className="flex min-h-full flex-col gap-8 p-6 md:h-full md:min-h-0">
             <VaultCollection items={vaultItems} emptyState={emptyState} />
         </div>
     );

@@ -15,10 +15,10 @@ export default async function Home() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="View 0Password on GitHub"
-                className="absolute right-5 top-5 z-10 inline-flex items-center justify-center rounded-md bg-zinc-100 p-2 text-muted-foreground transition-colors hover:bg-zinc-200 hover:text-foreground dark:bg-zinc-800 dark:hover:bg-zinc-700 sm:right-8 sm:top-8"
+                className="absolute right-5 top-5 z-10 flex min-h-12 items-center justify-center gap-2 [corner-shape:squircle] rounded-[50px] border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 p-3.5 text-sm text-zinc-600 dark:text-zinc-400 transition-all hover:border-zinc-300 dark:hover:border-zinc-600 hover:text-zinc-900 dark:hover:text-zinc-100 shadow-[0_0.5px_0_0_rgba(255,255,255,0.8)_inset,0_-1px_0_0_rgba(0,0,0,0.06)_inset,0_2px_6px_rgba(0,0,0,0.06),0_1px_2px_rgba(0,0,0,0.04)] hover:shadow-[0_1px_0_0_rgba(255,255,255,0.9)_inset,0_-1px_0_0_rgba(0,0,0,0.08)_inset,0_4px_10px_rgba(0,0,0,0.08),0_1px_3px_rgba(0,0,0,0.06)] sm:right-8 sm:top-8"
             >
-                <Github className="size-5" aria-hidden="true" />
-                {/* <span>GitHub</span> */}
+                <Github className="h-4 w-4" aria-hidden="true" />
+                {/* GitHub */}
             </Link>
 
             {/*<div className="pointer-events-none absolute inset-0 dark:hidden bg-[linear-gradient(rgba(0,0,0,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(0,0,0,0.04)_1px,transparent_1px)] bg-[size:40px_40px]" />
@@ -63,7 +63,7 @@ export default async function Home() {
                         <Link
                             prefetch={false}
                             href="/dashboard"
-                            className="group flex min-h-12 items-center justify-center gap-2 [corner-shape:squircle] rounded-[50px] border border-zinc-200 dark:border-zinc-700 bg-zinc-900 px-5 font-mono text-sm text-white transition-all hover:border-zinc-300 dark:hover:border-zinc-600 shadow-[0_1px_0_0_rgba(255,255,255,0.8)_inset,0_-1px_0_0_rgba(0,0,0,0.06)_inset,0_2px_6px_rgba(0,0,0,0.06),0_1px_2px_rgba(0,0,0,0.04)] hover:shadow-[0_1px_0_0_rgba(255,255,255,0.9)_inset,0_-1px_0_0_rgba(0,0,0,0.08)_inset,0_4px_10px_rgba(0,0,0,0.08),0_1px_3px_rgba(0,0,0,0.06)]"
+                            className="group flex min-h-12 items-center justify-center gap-2 [corner-shape:squircle] rounded-[50px] border border-zinc-200 dark:border-zinc-700 bg-zinc-900 px-5 text-sm text-white transition-all hover:border-zinc-300 dark:hover:border-zinc-600 shadow-[0_1px_0_0_rgba(255,255,255,0.8)_inset,0_-1px_0_0_rgba(0,0,0,0.06)_inset,0_2px_6px_rgba(0,0,0,0.06),0_1px_2px_rgba(0,0,0,0.04)] hover:shadow-[0_1px_0_0_rgba(255,255,255,0.9)_inset,0_-1px_0_0_rgba(0,0,0,0.08)_inset,0_4px_10px_rgba(0,0,0,0.08),0_1px_3px_rgba(0,0,0,0.06)]"
                         >
                             <LayoutDashboard className="h-4 w-4" />
                             Go to Dashboard
@@ -73,16 +73,16 @@ export default async function Home() {
                         <>
                             <Link
                                 href="/sign-up"
-                                className="group flex min-h-12 items-center justify-center gap-2 [corner-shape:squircle] rounded-[50px] border border-zinc-200 dark:border-zinc-700 bg-zinc-900 px-5 font-mono text-sm text-white transition-all hover:border-zinc-300 dark:hover:border-zinc-600 shadow-[0_1px_0_0_rgba(255,255,255,0.8)_inset,0_-1px_0_0_rgba(0,0,0,0.06)_inset,0_2px_6px_rgba(0,0,0,0.06),0_1px_2px_rgba(0,0,0,0.04)] hover:shadow-[0_1px_0_0_rgba(255,255,255,0.9)_inset,0_-1px_0_0_rgba(0,0,0,0.08)_inset,0_4px_10px_rgba(0,0,0,0.08),0_1px_3px_rgba(0,0,0,0.06)]"
+                                className="group flex min-h-12 tracking-wide items-center justify-center gap-1 [corner-shape:squircle] rounded-[50px] border border-zinc-200 dark:border-zinc-700 bg-zinc-900 px-5 text-sm text-white transition-all hover:border-zinc-300 dark:hover:border-zinc-600 shadow-[0_1px_0_0_rgba(255,255,255,0.8)_inset,0_-1px_0_0_rgba(0,0,0,0.06)_inset,0_2px_6px_rgba(0,0,0,0.06),0_1px_2px_rgba(0,0,0,0.04)] hover:shadow-[0_1px_0_0_rgba(255,255,255,0.9)_inset,0_-1px_0_0_rgba(0,0,0,0.08)_inset,0_4px_10px_rgba(0,0,0,0.08),0_1px_3px_rgba(0,0,0,0.06)]"
                             >
-                                Get started
+                                Get Started
                                 <ChevronRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-px" />
                             </Link>
                             <Link
                                 href="/sign-in"
-                                className="flex min-h-12 items-center justify-center gap-2 [corner-shape:squircle] rounded-[50px] border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-5 font-mono text-sm text-zinc-600 dark:text-zinc-400 transition-all hover:border-zinc-300 dark:hover:border-zinc-600 hover:text-zinc-900 dark:hover:text-zinc-100 shadow-[0_1px_0_0_rgba(255,255,255,0.8)_inset,0_-1px_0_0_rgba(0,0,0,0.06)_inset,0_2px_6px_rgba(0,0,0,0.06),0_1px_2px_rgba(0,0,0,0.04)] hover:shadow-[0_1px_0_0_rgba(255,255,255,0.9)_inset,0_-1px_0_0_rgba(0,0,0,0.08)_inset,0_4px_10px_rgba(0,0,0,0.08),0_1px_3px_rgba(0,0,0,0.06)]"
+                                className="flex min-h-12 tracking-wide items-center justify-center gap-2 [corner-shape:squircle] rounded-[50px] border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-5 text-sm text-zinc-600 dark:text-zinc-400 transition-all hover:border-zinc-300 dark:hover:border-zinc-600 hover:text-zinc-900 dark:hover:text-zinc-100 shadow-[0_1px_0_0_rgba(255,255,255,0.8)_inset,0_-1px_0_0_rgba(0,0,0,0.06)_inset,0_2px_6px_rgba(0,0,0,0.06),0_1px_2px_rgba(0,0,0,0.04)] hover:shadow-[0_1px_0_0_rgba(255,255,255,0.9)_inset,0_-1px_0_0_rgba(0,0,0,0.08)_inset,0_4px_10px_rgba(0,0,0,0.08),0_1px_3px_rgba(0,0,0,0.06)]"
                             >
-                                Sign in
+                                Sign In
                             </Link>
                         </>
                     )}

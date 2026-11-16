@@ -60,7 +60,7 @@ export default function RootLayout({
         <ClerkProvider>
             <html lang="en" suppressHydrationWarning>
                 <body
-                    className={`${inter.variable} ${instrumentSerif.variable} antialiased`}
+                    className={`${inter.variable} ${instrumentSerif.variable} font-sans antialiased`}
                 >
                     <ThemeProvider
                         attribute="class"

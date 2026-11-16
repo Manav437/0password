@@ -37,16 +37,16 @@ export function VaultCollection({
                     <SearchInput />
                 </div>
 
-                <div className="ml-auto flex shrink-0 items-center gap-2">
+                <div className="ml-auto flex w-full items-center gap-2 md:w-auto md:shrink-0">
                     {items.length > 0 && (
                         <>
-                            <label className="relative">
+                            <label className="relative min-w-0 flex-1 md:flex-none">
                                 <span className="sr-only">Sort vault items</span>
                                 <select
                                     aria-label="Sort vault items"
                                     value={sortOrder}
                                     onChange={(event) => setSortOrder(event.target.value as SortOrder)}
-                                    className="h-9 cursor-pointer appearance-none rounded-md border border-input bg-background py-1 pl-9 pr-4 text-sm shadow-xs outline-none transition-colors hover:bg-accent focus-visible:ring focus-visible:ring-ring/50"
+                                    className="h-9 w-full cursor-pointer appearance-none rounded-md border border-input bg-background py-1 pl-9 pr-4 text-sm shadow-xs outline-none transition-colors hover:bg-accent focus-visible:ring focus-visible:ring-ring/50 md:w-auto"
                                 >
                                     <option value="name-asc">Name (A–Z)</option>
                                     <option value="name-desc">Name (Z–A)</option>
@@ -58,7 +58,7 @@ export function VaultCollection({
                                 )}
                             </label>
 
-                            <div className="flex h-9 items-center gap-1 rounded-md border border-input bg-background p-0.5" role="group" aria-label="Vault view">
+                            <div className="hidden h-9 items-center gap-1 rounded-md border border-input bg-background p-1 md:flex" role="group" aria-label="Vault view">
                                 <Button
                                     type="button"
                                     variant="ghost"
@@ -66,7 +66,7 @@ export function VaultCollection({
                                     aria-label="Grid view"
                                     aria-pressed={viewMode === "grid"}
                                     onClick={() => setViewMode("grid")}
-                                    className={`rounded-sm ${viewMode === "grid" ? "bg-muted/50 text-foreground hover:bg-muted/50" : "text-muted-foreground hover:bg-muted/50 hover:text-foreground"}`}
+                                    className={`size-7 rounded-sm ${viewMode === "grid" ? "bg-muted/50 text-foreground hover:bg-muted/50" : "text-muted-foreground hover:bg-muted/50 hover:text-foreground"}`}
                                 >
                                     <Grid2X2 />
                                 </Button>
@@ -77,7 +77,7 @@ export function VaultCollection({
                                     aria-label="List view"
                                     aria-pressed={viewMode === "list"}
                                     onClick={() => setViewMode("list")}
-                                    className={`rounded-sm ${viewMode === "list" ? "bg-muted/50 text-foreground hover:bg-muted/50" : "text-muted-foreground hover:bg-muted/50 hover:text-foreground"}`}
+                                    className={`size-7 rounded-sm ${viewMode === "list" ? "bg-muted/50 text-foreground hover:bg-muted/50" : "text-muted-foreground hover:bg-muted/50 hover:text-foreground"}`}
                                 >
                                     <List />
                                 </Button>
@@ -85,12 +85,14 @@ export function VaultCollection({
                         </>
                     )}
 
-                    <AddItemDialog className="h-9 shrink-0 shadow-xs" />
+                    <AddItemDialog
+                        className={`h-9 min-w-0 shadow-xs ${items.length > 0 ? "flex-1 md:flex-none" : "w-full md:w-auto"}`}
+                    />
                 </div>
             </div>
 
-            {items.length === 0 ? <div className="flex flex-1 flex-col">{emptyState}</div> : (
-                <>
+            {items.length === 0 ? <div className="flex min-h-0 flex-1 flex-col">{emptyState}</div> : (
+                <div className="min-h-0 flex-1 md:overflow-y-auto">
                     {viewMode === "list" && (
                         <div className="hidden grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_minmax(0,1.2fr)] gap-4 px-4 text-xs font-medium uppercase tracking-wide text-muted-foreground md:grid">
                             {/* <span>Item</span>
@@ -106,7 +108,7 @@ export function VaultCollection({
                             <VaultCard key={item.id} item={item} layout={viewMode} />
                         ))}
                     </div>
-                </>
+                </div>
             )}
         </div>
     );
