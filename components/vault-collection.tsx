@@ -6,6 +6,7 @@ import { AddItemDialog } from "@/components/add-vault-item";
 import { Button } from "@/components/ui/button";
 import { SearchInput } from "@/components/vault-search-input";
 import { VaultCard } from "@/components/vault-card";
+import { cn } from "@/lib/utils";
 import type { z } from "zod";
 import type { storedCredentialSchema } from "@/lib/vault-protocol";
 
@@ -31,7 +32,7 @@ export function VaultCollection({
     }, [items, sortOrder]);
 
     return (
-        <div className="flex min-h-0 flex-1 flex-col gap-8">
+        <div className="flex min-h-0 flex-1 flex-col gap-6">
             <div className="flex min-w-0 flex-wrap items-center gap-3">
                 <div className="min-w-[min(100%,14rem)] flex-1 lg:max-w-md">
                     <SearchInput />
@@ -58,7 +59,7 @@ export function VaultCollection({
                                 )}
                             </label>
 
-                            <div className="hidden h-9 items-center gap-1 rounded-md border border-input bg-background p-1 md:flex" role="group" aria-label="Vault view">
+                            <div className="hidden h-9 items-center gap-1 rounded-md border border-zinc-200/80 dark:border-zinc-800 bg-zinc-100/60 dark:bg-zinc-900/60 p-0.5 md:flex" role="group" aria-label="Vault view">
                                 <Button
                                     type="button"
                                     variant="ghost"
@@ -66,7 +67,12 @@ export function VaultCollection({
                                     aria-label="Grid view"
                                     aria-pressed={viewMode === "grid"}
                                     onClick={() => setViewMode("grid")}
-                                    className={`size-7 rounded-sm ${viewMode === "grid" ? "bg-muted/50 text-foreground hover:bg-muted/50" : "text-muted-foreground hover:bg-muted/50 hover:text-foreground"}`}
+                                    className={cn(
+                                        "size-7 rounded-sm transition-all cursor-pointer",
+                                        viewMode === "grid"
+                                            ? "bg-sky-100 text-sky-600 hover:bg-sky-100 hover:text-sky-600 dark:bg-zinc-800 dark:text-zinc-100 dark:hover:bg-zinc-800 dark:hover:text-zinc-100 shadow-xs font-medium"
+                                            : "text-zinc-500 hover:bg-sky-50 hover:text-sky-600 dark:text-zinc-400 dark:hover:bg-zinc-800/60 dark:hover:text-zinc-100"
+                                    )}
                                 >
                                     <Grid2X2 />
                                 </Button>
@@ -77,7 +83,12 @@ export function VaultCollection({
                                     aria-label="List view"
                                     aria-pressed={viewMode === "list"}
                                     onClick={() => setViewMode("list")}
-                                    className={`size-7 rounded-sm ${viewMode === "list" ? "bg-muted/50 text-foreground hover:bg-muted/50" : "text-muted-foreground hover:bg-muted/50 hover:text-foreground"}`}
+                                    className={cn(
+                                        "size-7 rounded-sm transition-all cursor-pointer",
+                                        viewMode === "list"
+                                            ? "bg-sky-100 text-sky-600 hover:bg-sky-100 hover:text-sky-600 dark:bg-zinc-800 dark:text-zinc-100 dark:hover:bg-zinc-800 dark:hover:text-zinc-100 shadow-xs font-medium"
+                                            : "text-zinc-500 hover:bg-sky-50 hover:text-sky-600 dark:text-zinc-400 dark:hover:bg-zinc-800/60 dark:hover:text-zinc-100"
+                                    )}
                                 >
                                     <List />
                                 </Button>
@@ -92,7 +103,7 @@ export function VaultCollection({
             </div>
 
             {items.length === 0 ? <div className="flex min-h-0 flex-1 flex-col">{emptyState}</div> : (
-                <div className="min-h-0 flex-1 md:overflow-y-auto">
+                <div className="min-h-0 flex-1 md:overflow-y-auto md:pr-3">
                     {viewMode === "list" && (
                         <div className="hidden grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_minmax(0,1.2fr)] gap-4 px-4 text-xs font-medium uppercase tracking-wide text-muted-foreground md:grid">
                             {/* <span>Item</span>

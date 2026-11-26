@@ -1,9 +1,16 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import Image from "next/image";
 import { Button } from "@/components/ui/button";
+import {
+    DropdownMenu,
+    DropdownMenuContent,
+    DropdownMenuItem,
+    DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
-import { Copy, Eye, EyeOff, Check, ExternalLink, Trash2 } from "lucide-react";
+import { Copy, Eye, EyeOff, Check, ExternalLink, Trash2, MoreVertical, Edit2 } from "lucide-react";
 import { toast } from "sonner";
 import { decrypt } from "@/lib/crypto";
 import { getMasterKey, getVaultId } from "@/lib/masterKey";
@@ -26,6 +33,7 @@ export function VaultCard({ item, layout = "grid" }: { item: VaultItem; layout?:
     const [copiedUser, setCopiedUser] = useState(false);
     const [isDeleting, setIsDeleting] = useState(false);
     const [confirmDelete, setConfirmDelete] = useState(false);
+    const [editDialogOpen, setEditDialogOpen] = useState(false);
     const key = getMasterKey();
     const vaultId = getVaultId();
     const [decryption, setDecryption] = useState<{
@@ -45,6 +53,10 @@ export function VaultCard({ item, layout = "grid" }: { item: VaultItem; layout?:
     const decryptedPassword = isCurrentDecryption ? decryption.plaintext : null;
     const decryptionError = isCurrentDecryption ? decryption.error : null;
     const websiteUrl = getSafeWebsiteUrl(item.website_url);
+    const faviconUrl = websiteUrl ? new URL("/favicon.ico", websiteUrl).href : null;
+    const displayTitle = item.title.trim().replace(/^./, (character) => character.toUpperCase());
+    const [failedFaviconUrl, setFailedFaviconUrl] = useState<string | null>(null);
+    const showFavicon = faviconUrl !== null && failedFaviconUrl !== faviconUrl;
     const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
     const userCopyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -149,11 +161,23 @@ export function VaultCard({ item, layout = "grid" }: { item: VaultItem; layout?:
                         className="flex h-8 w-8 shrink-0 items-center justify-center rounded bg-muted text-sm font-semibold"
                         aria-hidden="true"
                     >
-                        {item.title.trim().slice(0, 2).toUpperCase() || "?"}
+                        {showFavicon ? (
+                            <Image
+                                src={faviconUrl}
+                                alt=""
+                                width={32}
+                                height={32}
+                                unoptimized
+                                onError={() => setFailedFaviconUrl(faviconUrl)}
+                                className="h-full w-full rounded object-contain p-1"
+                            />
+                        ) : (
+                            displayTitle.charAt(0) || "?"
+                        )}
                     </div>
                     <div className="flex min-w-0 flex-col">
-                        <h3 className={cn("truncate text-sm font-semibold md:text-base", layout === "grid" && "md:max-w-[120px]")}>
-                            {item.title}
+                        <h3 className="truncate text-base font-semibold tracking-tight md:text-lg">
+                            {displayTitle}
                         </h3>
                         {websiteUrl && (
                             <a
@@ -161,7 +185,7 @@ export function VaultCard({ item, layout = "grid" }: { item: VaultItem; layout?:
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="text-[10px] text-muted-foreground hover:text-primary flex min-w-0 items-center gap-1 transition-colors"
-                                aria-label={`Visit ${item.title} website`}
+                                aria-label={`Visit ${displayTitle} website`}
                             >
                                 <span className="truncate">{websiteUrl.replace(/^https?:\/\//, "")}</span>
                                 <ExternalLink size={10} className="shrink-0" />
@@ -170,7 +194,7 @@ export function VaultCard({ item, layout = "grid" }: { item: VaultItem; layout?:
                     </div>
                 </div>
 
-                <div className="flex shrink-0 items-center gap-0 md:gap-1 opacity-100 md:opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity">
+                <div className="hidden shrink-0 items-center gap-0 md:flex md:gap-1 md:opacity-0 md:transition-opacity md:group-hover:opacity-100 md:focus-within:opacity-100">
                     <Button
                         variant="ghost"
                         size="icon"
@@ -187,11 +211,26 @@ export function VaultCard({ item, layout = "grid" }: { item: VaultItem; layout?:
                     >
                         {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
                     </Button>
-                        <EditItemDialog
+                    <EditItemDialog
                         item={item}
                         decryptedPassword={decryptedPassword}
+                        open={editDialogOpen}
+                        onOpenChange={setEditDialogOpen}
+                        trigger={
+                            <Button
+                                type="button"
+                                variant="ghost"
+                                size="icon"
+                                className="cursor-pointer"
+                                disabled={decryptedPassword === null}
+                                aria-label="Edit vault entry"
+                            >
+                                <Edit2 size={16} />
+                            </Button>
+                        }
                     />
                     <Button
+                        type="button"
                         variant="ghost"
                         size="icon"
                         onClick={handleDelete}
@@ -211,6 +250,43 @@ export function VaultCard({ item, layout = "grid" }: { item: VaultItem; layout?:
                         )}
                     </Button>
                 </div>
+                <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                        <Button
+                            type="button"
+                            variant="ghost"
+                            size="icon"
+                            aria-label={`More actions for ${item.title}`}
+                            className="md:hidden"
+                        >
+                            <MoreVertical size={18} />
+                        </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end">
+                        <DropdownMenuItem
+                            disabled={decryptedPassword === null}
+                            onSelect={() => setEditDialogOpen(true)}
+                        >
+                            <Edit2 size={16} />
+                            Edit
+                        </DropdownMenuItem>
+                        <DropdownMenuItem
+                            variant="destructive"
+                            disabled={isDeleting}
+                            onSelect={(event) => {
+                                if (!confirmDelete) event.preventDefault();
+                                void handleDelete();
+                            }}
+                        >
+                            {isDeleting ? (
+                                <div className="h-4 w-4 border-2 border-current border-t-transparent animate-spin rounded-full" />
+                            ) : (
+                                <Trash2 size={16} />
+                            )}
+                            {confirmDelete ? "Confirm delete" : "Delete"}
+                        </DropdownMenuItem>
+                    </DropdownMenuContent>
+                </DropdownMenu>
             </div>
 
             <div className={cn("mb-1 grid grid-cols-[64px_minmax(0,1fr)] items-center gap-2 md:mb-4 md:block md:space-y-1", layout === "list" && "md:mb-0")}>
@@ -218,7 +294,7 @@ export function VaultCard({ item, layout = "grid" }: { item: VaultItem; layout?:
                     Username
                 </p>
                 <div className="flex items-center justify-between gap-2">
-                    <p className="min-w-0 text-sm font-medium truncate flex-1">
+                    <p className="min-w-0 flex-1 text-sm font-medium truncate bg-muted/50 px-2 py-1 md:p-2 rounded min-h-8 md:min-h-[36px] flex items-center">
                         {item.login_id}
                     </p>
                     <Button
@@ -229,7 +305,7 @@ export function VaultCard({ item, layout = "grid" }: { item: VaultItem; layout?:
                         title="Copy Username"
                     >
                         {copiedUser ? (
-                            <Check size={16} className="text-emerald-500" />
+                            <Check size={16} className="text-sky-500" />
                         ) : (
                             <Copy size={16} className="group-hover:text-primary transition-colors" />
                         )}
@@ -237,7 +313,7 @@ export function VaultCard({ item, layout = "grid" }: { item: VaultItem; layout?:
                 </div>
             </div>
 
-            <div className={cn("grid grid-cols-[64px_minmax(0,1fr)] items-center gap-2 md:mb-4 md:block md:space-y-1", layout === "list" && "md:mb-0")}>
+            <div className={cn("grid grid-cols-[64px_minmax(0,1fr)] items-center gap-2 md:block md:space-y-1", layout === "list" && "md:mb-0")}>
                 <p className="text-[10px] uppercase tracking-wider text-muted-foreground font-bold">
                     Password
                 </p>
@@ -257,7 +333,7 @@ export function VaultCard({ item, layout = "grid" }: { item: VaultItem; layout?:
                         aria-label={copied ? "Password copied" : "Copy password"}
                     >
                         {copied ? (
-                            <Check size={16} className="text-emerald-500" />
+                            <Check size={16} className="text-sky-500" />
                         ) : (
                             <Copy size={16} className="group-hover:text-primary transition-colors" />
                         )}

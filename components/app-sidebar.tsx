@@ -80,11 +80,11 @@ export function AppSidebar() {
                                             tooltip={item.title}
                                             isActive={isActive}
                                             className={cn("transition-all rounded-sm duration-300 relative overflow-hidden", {
-                                                "bg-emerald-500/5 text-emerald-600 dark:text-emerald-400 font-medium": isActive
+                                                "bg-sky-500/10 text-sky-600 dark:text-sky-400 font-medium": isActive
                                             })}
                                         >
                                             <Link href={item.url}>
-                                                <item.icon className={cn("transition-colors", { "text-emerald-500": isActive })} />
+                                                <item.icon className={cn("transition-colors", { "text-sky-500": isActive })} />
                                                 <span>{item.title}</span>
                                             </Link>
                                         </SidebarMenuButton>
@@ -100,7 +100,7 @@ export function AppSidebar() {
                     <SidebarGroupContent>
                         <SidebarMenu>
                             <SidebarMenuItem>
-                                <SidebarMenuButton tooltip="Lock vault" onClick={clearMasterKey}>
+                                <SidebarMenuButton tooltip="Lock vault" onClick={clearMasterKey} className="cursor-pointer">
                                     <LockKeyhole />
                                     <span>Lock vault</span>
                                 </SidebarMenuButton>

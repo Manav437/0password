@@ -29,9 +29,8 @@ export default async function DashboardLayout({
             >
                 <AppSidebar />
                 <div className="flex min-h-0 flex-1 flex-col overflow-hidden bg-background">
-                    <header className="sticky top-0 z-10 flex h-16 shrink-0 items-center gap-1 border-b border-sidebar-border bg-background/80 backdrop-blur px-4 sm:gap-2">
-                        <SidebarTrigger className="size-9" />
-                        <div className="mx-0 h-4 w-px bg-border sm:mx-2" />
+                    <header className="sticky top-0 z-10 flex h-16 shrink-0 items-center gap-3 border-b border-sidebar-border bg-background/80 backdrop-blur px-4">
+                        <SidebarTrigger className="size-9 p-0 [&_svg]:size-4" />
                         <DashboardHeaderTitle />
                         <div className="ml-auto flex items-center gap-2">
                             <ThemeToggle />

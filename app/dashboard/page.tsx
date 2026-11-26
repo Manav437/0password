@@ -37,11 +37,11 @@ export default async function DashboardPage({
     const emptyState = (
         <div className="flex min-h-[min(60vh,34rem)] flex-1 items-center justify-center rounded-md border border-dotted border-zinc-200 bg-white/50 px-5 py-8 transition-colors dark:border-zinc-700 dark:bg-white/[0.02] sm:px-10">
             <div className="flex max-w-md items-start gap-4 text-left">
-                <div className={`relative flex h-14 w-14 shrink-0 items-center justify-center rounded-md ring-1 ${query ? "bg-muted ring-border" : "bg-emerald-500/10 ring-emerald-500/15"}`}>
+                <div className={`relative flex h-14 w-14 shrink-0 items-center justify-center rounded-md ring-1 ${query ? "bg-muted ring-border" : "bg-sky-500/10 ring-sky-500/20"}`}>
                     {query ? (
                         <FileExclamationPoint className="h-6 w-6 text-zinc-400" />
                     ) : (
-                        <LayoutDashboard className="h-6 w-6 text-emerald-600 dark:text-emerald-500" />
+                        <LayoutDashboard className="h-6 w-6 text-sky-600 dark:text-sky-400" />
                     )}
 
                     {/*  */}

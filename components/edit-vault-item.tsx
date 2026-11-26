@@ -1,14 +1,15 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Shuffle, Loader2, EyeOff, Eye, Edit2 } from "lucide-react";
+import { Shuffle, Loader2, EyeOff, Eye, Edit2, X } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
     Dialog,
+    DialogClose,
     DialogContent,
     DialogHeader,
     DialogTitle,
@@ -40,12 +41,27 @@ type VaultItem = {
 interface EditItemDialogProps {
     item: VaultItem;
     decryptedPassword: string | null;
+    open?: boolean;
+    onOpenChange?: (open: boolean) => void;
+    trigger?: React.ReactNode;
 }
 
-export function EditItemDialog({ item, decryptedPassword }: EditItemDialogProps) {
-    const [open, setOpen] = useState(false);
+export function EditItemDialog({
+    item,
+    decryptedPassword,
+    open,
+    onOpenChange,
+    trigger,
+}: EditItemDialogProps) {
+    const [internalOpen, setInternalOpen] = useState(false);
+    const isOpen = open ?? internalOpen;
     const [showPassword, setShowPassword] = useState(false);
     const [isSubmitting, setIsSubmitting] = useState(false);
+
+    const setDialogOpen = (nextOpen: boolean) => {
+        if (open === undefined) setInternalOpen(nextOpen);
+        onOpenChange?.(nextOpen);
+    };
 
     const form = useForm<VaultItemValues>({
         resolver: zodResolver(vaultItemSchema),
@@ -56,6 +72,20 @@ export function EditItemDialog({ item, decryptedPassword }: EditItemDialogProps)
             password: "",
         },
     });
+
+    useEffect(() => {
+        if (isOpen) {
+            setShowPassword(false);
+            form.reset({
+                title: item.title,
+                url: item.website_url || "",
+                login_id: item.login_id,
+                password: decryptedPassword ?? "",
+            }, { keepDefaultValues: true });
+        } else {
+            form.reset();
+        }
+    }, [isOpen, item.title, item.website_url, item.login_id, decryptedPassword, form]);
 
     const generatePassword = () => {
         const chars =
@@ -106,7 +136,7 @@ export function EditItemDialog({ item, decryptedPassword }: EditItemDialogProps)
                 toast.success("Vault record updated.");
                 form.reset();
                 setShowPassword(false);
-                setOpen(false);
+                setDialogOpen(false);
             } else {
                 toast.error("Failed to update: " + result.error);
             }
@@ -120,41 +150,39 @@ export function EditItemDialog({ item, decryptedPassword }: EditItemDialogProps)
 
     return (
         <Dialog
-            open={open}
+            open={isOpen}
             onOpenChange={(isOpen) => {
                 if (isOpen && (decryptedPassword === null || !getMasterKey() || !getVaultId())) {
                     return;
                 }
-                setOpen(isOpen);
-                setShowPassword(false);
-                if (isOpen) {
-                    form.reset({
-                        title: item.title,
-                        url: item.website_url || "",
-                        login_id: item.login_id,
-                        password: decryptedPassword ?? "",
-                    }, { keepDefaultValues: true });
-                } else {
-                    form.reset();
-                }
+                setDialogOpen(isOpen);
             }}
         >
-            <DialogTrigger asChild>
-                <Button
-                    variant="ghost"
-                    size="icon"
-                    className="cursor-pointer"
-                    disabled={decryptedPassword === null}
-                    aria-label="Edit vault entry"
-                >
-                    <Edit2 size={16} />
-                </Button>
-            </DialogTrigger>
-            <DialogContent className="sm:max-w-[425px]">
-                <DialogHeader>
+            {trigger === undefined ? (
+                <DialogTrigger asChild>
+                    <Button
+                        variant="ghost"
+                        size="icon"
+                        className="cursor-pointer"
+                        disabled={decryptedPassword === null}
+                        aria-label="Edit vault entry"
+                    >
+                        <Edit2 size={16} />
+                    </Button>
+                </DialogTrigger>
+            ) : trigger ? (
+                <DialogTrigger asChild>{trigger}</DialogTrigger>
+            ) : null}
+            <DialogContent showCloseButton={false} className="sm:max-w-[425px]">
+                <DialogHeader className="flex-row items-center justify-between gap-3">
                     <DialogTitle className="flex items-center">
                         Edit record
                     </DialogTitle>
+                    <DialogClose asChild>
+                        <Button type="button" variant="ghost" size="icon-sm" aria-label="Close dialog" className="shrink-0">
+                            <X />
+                        </Button>
+                    </DialogClose>
                 </DialogHeader>
 
                 <Form {...form}>

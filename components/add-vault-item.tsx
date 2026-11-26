@@ -3,12 +3,13 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Plus, Shuffle, Loader2, EyeOff, Eye } from "lucide-react";
+import { Plus, Shuffle, Loader2, EyeOff, Eye, X } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
     Dialog,
+    DialogClose,
     DialogContent,
     DialogFooter,
     DialogHeader,
@@ -121,8 +122,8 @@ export function AddItemDialog({
                     {!iconOnly && <span>New Item</span>}
                 </Button>
             </DialogTrigger>
-            <DialogContent className="max-h-[calc(100dvh-2rem)] gap-5 overflow-y-auto rounded-md p-5 sm:max-w-md sm:p-7">
-                <DialogHeader className="gap-3 pr-7 mt-2 text-left">
+            <DialogContent showCloseButton={false} className="max-h-[calc(100dvh-2rem)] gap-5 overflow-y-auto rounded-md p-5 sm:max-w-md sm:p-7">
+                <DialogHeader className="mt-2 flex-row items-center justify-between gap-3 text-left">
                     {/* <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
                         <ShieldCheck className="h-5 w-5" />
                     </div> */}
@@ -132,6 +133,11 @@ export function AddItemDialog({
                             Add the login details you want to keep in your vault.
                         </DialogDescription> */}
                     </div>
+                    <DialogClose asChild>
+                        <Button type="button" variant="ghost" size="icon-sm" aria-label="Close dialog" className="shrink-0">
+                            <X />
+                        </Button>
+                    </DialogClose>
                 </DialogHeader>
 
                 <Form {...form}>

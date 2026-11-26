@@ -10,17 +10,13 @@ export default function Page() {
     const { resolvedTheme } = useTheme();
 
     return (
-        <div className="relative flex min-h-svh flex-col items-center justify-center overflow-x-clip px-4 py-8 sm:px-6 sm:py-12 bg-background">
-            <div className="pointer-events-none absolute inset-0 dark:hidden bg-[linear-gradient(rgba(0,0,0,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(0,0,0,0.04)_1px,transparent_1px)] bg-[size:40px_40px]" />
-            <div className="pointer-events-none absolute inset-0 hidden dark:block bg-[linear-gradient(rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.04)_1px,transparent_1px)] bg-[size:40px_40px]" />
-            <div className="pointer-events-none absolute left-1/2 top-1/2 h-125 w-125 -translate-x-1/2 -translate-y-1/2 rounded-full bg-emerald-100/10 dark:bg-emerald-900/15 blur-[120px]" />
-
+        <div className="relative flex min-h-svh flex-col items-center justify-center overflow-x-clip px-4 py-8 sm:px-6 sm:py-12 bg-[#f8fafc] bg-[url('/bg-gradient-light.jpg')] dark:bg-black dark:bg-[url('/bg-gradient.jpg')] bg-cover bg-center">
             <div className="relative z-10 mb-6 flex w-full max-w-sm flex-row justify-center gap-3 items-center sm:mb-8 sm:gap-6">
                 <Link href="/" className="shrink-0">
                     <Image
                         src="/0password-icon.png"
                         alt="0Password"
-                        className="h-11 w-11 sm:h-14 sm:w-14"
+                        className="h-11 w-11 sm:h-14 sm:w-14 drop-shadow-[0_0_12px_rgba(56,189,248,0.35)]"
                         width={56}
                         height={56}
                     />
@@ -41,8 +37,8 @@ export default function Page() {
                     elements: {
                         rootBox: "relative z-10 w-full max-w-sm",
                         cardBox: "w-full max-w-full",
-                        card: "w-full px-5 py-6 sm:px-8 sm:py-8",
-                        formFieldInput: "text-base sm:text-sm",
+                        card: "w-full px-5 py-6 sm:px-8 sm:py-8 bg-white/80 dark:bg-zinc-950/70 border border-zinc-200/80 dark:border-zinc-800/80 backdrop-blur-xl shadow-xl",
+                        formFieldInput: "text-base sm:text-sm bg-white/90 dark:bg-zinc-900/80 border-zinc-200 dark:border-zinc-700/70",
                         headerTitle: "hidden",
                         headerSubtitle: "hidden",
                         header: "hidden",
