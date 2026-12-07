@@ -113,7 +113,7 @@ export function AppSidebar() {
                 </SidebarGroup>
             </SidebarContent>
 
-            <SidebarFooter className="p-4 border-t border-border">
+            <SidebarFooter className="hidden border-t border-border p-4 md:flex">
                 <div className="flex items-center gap-3 px-2 py-1.5 rounded-lg bg-zinc-200/70 hover:bg-zinc-300/80 dark:bg-zinc-700/50 dark:hover:bg-zinc-700/80 transition-colors group-data-[collapsible=icon]:bg-transparent group-data-[collapsible=icon]:hover:bg-transparent group-data-[collapsible=icon]:dark:bg-transparent group-data-[collapsible=icon]:dark:hover:bg-transparent group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0 group-data-[collapsible=icon]:py-0">
                     <UserButton
                         appearance={{

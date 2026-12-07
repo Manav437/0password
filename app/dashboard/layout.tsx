@@ -4,6 +4,7 @@ import { cookies } from "next/headers";
 import { VaultWrapper } from "@/components/vault-wrapper";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { DashboardHeaderTitle } from "@/components/dashboard-header-title";
+import { UserButton } from "@clerk/nextjs";
 
 export default async function DashboardLayout({
     children,
@@ -34,6 +35,16 @@ export default async function DashboardLayout({
                         <DashboardHeaderTitle />
                         <div className="ml-auto flex items-center gap-2">
                             <ThemeToggle />
+                            <div className="md:hidden">
+                                <UserButton
+                                    userProfileMode="modal"
+                                    appearance={{
+                                        elements: {
+                                            userButtonPopoverCard: "z-[100] shadow-xl border border-border bg-background",
+                                        },
+                                    }}
+                                />
+                            </div>
                         </div>
                     </header>
                     <main className="min-h-0 flex-1 overflow-y-auto md:overflow-hidden">{children}</main>

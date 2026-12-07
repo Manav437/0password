@@ -2,7 +2,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { auth } from "@clerk/nextjs/server";
 import TrunkBackground from "@/components/trunk-background";
-import { ChevronRight, ShieldCheck, LayoutDashboard, Github } from "lucide-react";
+import { ThemeToggle } from "@/components/theme-toggle";
+import { ChevronRight, ShieldCheck, LayoutDashboard } from "lucide-react";
 
 export default async function Home() {
     const { userId } = await auth();
@@ -10,15 +11,7 @@ export default async function Home() {
     return (
         <div className="relative flex min-h-svh flex-col items-center justify-between overflow-x-clip px-5 py-10 sm:py-8 bg-[#f8fafc] bg-[url('/bg-gradient-light.jpg')] dark:bg-black dark:bg-[url('/bg-gradient.jpg')] bg-cover bg-center text-zinc-900 dark:text-zinc-100">
             <TrunkBackground />
-            <Link
-                href="https://github.com/Manav437/0password"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="View 0Password on GitHub"
-                className="absolute right-5 top-5 z-10 flex min-h-12 w-12 items-center justify-center [corner-shape:squircle] rounded-[50px] border border-zinc-200/90 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-white transition-all hover:bg-zinc-50 hover:border-zinc-300 dark:hover:border-zinc-600 shadow-[0_1px_3px_rgba(0,0,0,0.06),0_1px_2px_rgba(0,0,0,0.04)] dark:shadow-[0_1px_0_0_rgba(255,255,255,0.8)_inset,0_-1px_0_0_rgba(0,0,0,0.06)_inset,0_2px_6px_rgba(0,0,0,0.06),0_1px_2px_rgba(0,0,0,0.04)] sm:right-8 sm:top-8"
-            >
-                <Github className="h-4 w-4" aria-hidden="true" />
-            </Link>
+            <ThemeToggle className="absolute right-5 top-5 z-10 flex min-h-12 w-12 items-center justify-center [corner-shape:squircle] rounded-[50px] border border-zinc-200/90 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-white transition-all hover:bg-zinc-50 hover:border-zinc-300 dark:hover:bg-zinc-900 dark:hover:border-zinc-600 shadow-[0_1px_3px_rgba(0,0,0,0.06),0_1px_2px_rgba(0,0,0,0.04)] dark:shadow-[0_1px_0_0_rgba(255,255,255,0.8)_inset,0_-1px_0_0_rgba(0,0,0,0.06)_inset,0_2px_6px_rgba(0,0,0,0.06),0_1px_2px_rgba(0,0,0,0.04)] sm:right-8 sm:top-8" />
 
             <div className="relative z-10 flex w-full max-w-lg flex-1 flex-col items-center justify-center gap-7 text-center sm:gap-8">
                 <div className="flex items-center gap-2 rounded-full border border-sky-500/20 dark:border-white/50 bg-sky-50 dark:bg-white/70 px-3 py-1.5">
